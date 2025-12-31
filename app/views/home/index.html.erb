@@ -1,0 +1,38 @@
+<h2>Alert Example</h2>
+<button data-on:click="alert('I’m sorry, Dave. I’m afraid I can’t do that.')">
+  Open the pod bay doors, HAL.
+</button>
+
+
+<h2>Fetch Example 1</h2>
+<button data-on:click="@get('/foo')">
+  Open the pod bay doors, HAL.
+</button>
+<div id="hal"></div>
+
+<h2>Fetch Example 2</h2>
+<button data-on:click="@get('/bar')">
+  Open the pod bay doors, HAL.
+</button>
+<div id="bar"></div>
+
+<h2>Fetch Example 3</h2>
+<button data-on:click="@get('/baz')">
+  Open the pod bay doors, HAL.
+</button>
+<div id="baz"></div>
+
+<h2>Signal Example 1</h2>
+<input data-bind="fooBar" placeholder="Type here">
+
+<button data-attr:disabled="$fooBar == ''">
+  Save
+</button>
+
+<div data-text="$fooBar.toUpperCase()"></div>
+
+<h2>Signal Example 2</h2>
+
+<button data-on:click="@get('/fubar')">Get Answer</button>
+<input data-signals:answer>
+<div data-text="$answer"></div>

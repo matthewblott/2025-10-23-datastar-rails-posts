@@ -1,0 +1,13 @@
+<div id="posts">
+  <% posts.each do |post| %>
+    <%= render post %>
+  <% end %>
+
+  <% if pagy.options[:page] %>
+    <div data-on-intersect="@get('/posts/next_page')">
+      Loading...
+    </div>
+  <% end %>
+
+  <span data-signals='{ "page": <%= pagy.options[:page] + 1 %>}'></span>
+</div>
