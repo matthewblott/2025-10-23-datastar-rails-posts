@@ -1,3 +1,13 @@
+<form id="sign_out_form"
+      action="<%= sign_out_path %>"
+      method="post">
+  <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+</form>
+
+<button form="sign_out_form">
+  Sign Out
+</button>
+
 <h2>Alert Example</h2>
 <button data-on:click="alert('I’m sorry, Dave. I’m afraid I can’t do that.')">
   Open the pod bay doors, HAL.

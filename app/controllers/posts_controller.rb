@@ -16,9 +16,9 @@ class PostsController < ApplicationController
     @datastar.patch_elements(
       render_to_string(
         partial: "posts/index", locals: { posts: posts, pagy: pagy },
-        selector: '#posts',
-        mode: 'append'
       ),
+      selector: '#posts',
+      mode: 'append'
     )
 
   end
