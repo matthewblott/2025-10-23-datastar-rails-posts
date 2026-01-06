@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   resources :posts do
     collection do
       get :next_page
+      post:validate
     end
   end
 

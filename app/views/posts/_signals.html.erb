@@ -1,0 +1,24 @@
+<h2>Signals</h2>
+
+<div id="hal"></div>
+<input data-bind:foo>
+<span data-text="$foo"></span>
+
+<fieldset <%= 'disabled' if disabled %>
+  data-on:keyup__debounce.200ms="
+    @post('/posts/validate', {
+      headers: { 'x-csrf-token': '<%= form_authenticity_token %>' }
+    })
+  "
+>
+  <my-field>
+    <input
+      placeholder="Title"
+      required
+    >
+  </my-field>
+  <my-field>
+    <textarea
+      rows="6" placeholder="Start writing here" required></textarea>
+  </my-field>
+</fieldset>

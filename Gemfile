@@ -13,3 +13,5 @@ gem "bcrypt", "~> 3.1.7"
 group :development, :test do
   gem "debug", platforms: %i[ mri ], require: "debug/prelude"
 end
+
+gem "super_good-csrf_protection", "~> 0.2.0"

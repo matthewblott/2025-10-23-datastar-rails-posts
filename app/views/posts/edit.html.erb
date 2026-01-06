@@ -1,12 +1,8 @@
-<% content_for :title, "Editing post" %>
+<h1>Edit Post</h1>
 
-<h1>Editing post</h1>
+<%= render "form", post: @post, disabled: false %>
 
-<%= render "form", post: @post %>
+<button form="post_form">Save</button>
 
-<br>
-
-<div>
-  <%= link_to "Show this post", @post %> |
-  <%= link_to "Back to posts", posts_path %>
-</div>
+<a href="<%= post_path @post %>" role="button">Cancel</a>
+<a href="<%= posts_path %>" role="button">Posts</a>

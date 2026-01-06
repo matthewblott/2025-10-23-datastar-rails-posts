@@ -1,10 +1,13 @@
-<p style="color: green"><%= notice %></p>
+<h1>Post</h1>
 
-<%= render @post %>
+<%= render "form", post: @post, disabled: true %>
 
-<div>
-  <%= link_to "Edit this post", edit_post_path(@post) %> |
-  <%= link_to "Back to posts", posts_path %>
+<form id="delete_post_form" action="<%= post_path @post %>" method="post">
+  <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+  <input type="hidden" name="_method" value="delete">
+</form>
 
-  <%= button_to "Destroy this post", @post, method: :delete %>
-</div>
+<a href="<%= edit_post_path @post %>" role="button">Edit</a>
+<a href="<%= posts_path %>" role="button">Posts</a>
+
+<button form="delete_post_form">Delete</button>

@@ -6,7 +6,6 @@ class PostsController < ApplicationController
 
   def index
     @pagy, @posts = pagy(:countless, Post.recent_first, page: 1, headless: true, limit: PAGE_SIZE)
-    # debugger 
   end
 
   def next_page
@@ -21,6 +20,22 @@ class PostsController < ApplicationController
       mode: 'append'
     )
 
+  end
+  
+  # CRUD methods below are not currently using Datastar
+  
+  def ds
+  end
+
+  def validate
+    @post = Post.new(post_params)
+    @post.validate
+
+    messages = @post.errors.messages
+    post_params.keys.each do |field|
+      message =  messages[field.to_sym]&.first&.capitalize || ''
+      @datastar.patch_signals("#{field}-error" => message)
+    end
   end
 
   def search
@@ -38,12 +53,14 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(post_params)
+    validate
+    
+    unless @post.valid?
+      return
+    end
 
     if @post.save
-      redirect_to @post, notice: "Post was successfully created."
-    else
-      render :new, status: :unprocessable_content
+      @datastar.execute_script("window.location.href = '#{posts_path}'")
     end
   end
 

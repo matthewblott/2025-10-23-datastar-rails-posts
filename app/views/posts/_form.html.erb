@@ -1,27 +1,34 @@
-<%= form_with(model: post) do |form| %>
-  <% if post.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+<h2>Form</h2>
 
-      <ul>
-        <% post.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<form
+  id="post_form"
+  data-on:keyup__debounce.200ms="
+    @post('/posts/validate', { contentType: 'form' })
+  "
+  data-on:submit="
+    @post('/posts', { contentType: 'form' })
+  "
+>
+  <fieldset <%= 'disabled' if disabled %>>
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
-  </div>
+    <my-field>
+      <input
+        name="post[title]"
+        value="<%= post.title %>"
+        placeholder="Title"
+      >
+      <div data-text="$title-error"></div>
+    </my-field>
 
-  <div>
-    <%= form.label :body, style: "display: block" %>
-    <%= form.textarea :body %>
-  </div>
+    <my-field>
+      <textarea
+        name="post[body]"
+        rows="6"
+        placeholder="Start writing here"
+      ><%= post.body %></textarea>
+      <div data-text="$body-error"></div>
+    </my-field>
+  </fieldset>
 
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</form>

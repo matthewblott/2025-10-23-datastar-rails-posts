@@ -14,6 +14,8 @@ require "action_view/railtie"
 # require "action_cable/engine"
 # require "rails/test_unit/railtie"
 
+require "super_good/csrf_protection"
+
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
@@ -38,5 +40,7 @@ module Posts
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+    
+    config.middleware.use SuperGood::CSRFProtection
   end
 end

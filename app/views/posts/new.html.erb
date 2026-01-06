@@ -1,11 +1,9 @@
-<% content_for :title, "New post" %>
+<h1>New Post</h1>
 
-<h1>New post</h1>
+<%= render "form", post: @post, disabled: false %>
 
-<%= render "form", post: @post %>
+<button form="post_form"
+  data-attr:disabled="false"
+>Save</button>
 
-<br>
-
-<div>
-  <%= link_to "Back to posts", posts_path %>
-</div>
+<a href="<%= posts_path %>" role="button">Posts</a>
